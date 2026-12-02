@@ -19,7 +19,9 @@ Casi todo se edita en **`src/data/site.js`**.
 | Quiero | Cómo |
 | --- | --- |
 | Poner mi foto real | Copiar la foto a `public/img/` y cambiar `PHOTO`. Sin fondo se ve recortada; con fondo se enmarca en arco. El retrato de código se genera solo. |
-| Activar "Descargar hoja de vida" | Copiar el PDF a `public/Hoja-de-vida-2026.pdf`. |
+| Actualizar la hoja de vida | Reemplazar `public/Hoja-de-vida-Omar-Angel-Loaiza.pdf` y la vista previa `public/img/cv.webp`; actualizar los textos en `src/data/site.js` y `cv.html`. |
+| Cambiar el contacto para clientes (Nebu) | `NEBU` en `src/data/site.js` y los textos de la sección de contacto en `index.html`. El contacto personal es `CONTACT`. |
+| Cambiar los logos del slider | Guardar el icono en `public/img/tools/` y editar `toolRows` en `src/data/site.js`. |
 | Imagen de NEBUFIT30 | Guardarla en `public/img/sites/` y escribir la ruta en `image`. |
 | Proceso con IA real | En `aiProcess`: agregar `sketch`, cambiar `final`, `prompt` y poner `provisional: false`. Los datos de "Objetivo, Público, Acción" están en `index.html`. |
 | Agregar una pieza gráfica | Guardar `N.webp` (grande) y `N-s.webp` (miniatura) en `public/img/work/` y añadirla a `works`. |

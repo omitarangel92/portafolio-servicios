@@ -22,7 +22,7 @@ export function initWork() {
         <h3 class="proj-title">${p.title}</h3>
         <p class="hcard-text">${p.result}</p>
         <ul class="tags">${p.tools.map((t) => `<li>${t}</li>`).join("")}</ul>
-        ${cta}
+        <div class="hcard-actions">${cta}${p.url ? `<a class="btn btn-line" href="#contacto" data-like="${p.title}">Quiero algo así</a>` : ""}</div>
       </div>
       <div class="hshot">
         <div class="bw${p.portrait ? " is-phone" : ""}">

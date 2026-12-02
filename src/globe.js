@@ -30,14 +30,17 @@ export function initGlobe(lenis) {
   const st = { ry: 20, rx: -14, vy: 0, vx: 0, drag: false, lx: 0, ly: 0, moved: 0, scroll: 0 };
   const wrap = globe.parentElement;
   ScrollTrigger.create({ trigger: ".globe-sec", start: "top bottom", end: "bottom top", onUpdate: (s) => { st.scroll = s.progress * 260; } });
-  wrap.addEventListener("pointerdown", (e) => { st.drag = true; st.moved = 0; st.lx = e.clientX; st.ly = e.clientY; wrap.setPointerCapture(e.pointerId); wrap.classList.add("grab"); });
+  // El puntero solo se captura cuando ya hay arrastre: si se captura al presionar,
+  // en escritorio el clic llega al contenedor y no a la pieza, y el visor no abre.
+  wrap.addEventListener("pointerdown", (e) => { if (e.button !== 0) return; st.drag = true; st.moved = 0; st.lx = e.clientX; st.ly = e.clientY; });
   wrap.addEventListener("pointermove", (e) => {
     if (!st.drag) return;
     const dx = e.clientX - st.lx, dy = e.clientY - st.ly; st.lx = e.clientX; st.ly = e.clientY; st.moved += Math.abs(dx) + Math.abs(dy);
+    if (st.moved > 8 && !wrap.hasPointerCapture(e.pointerId)) { wrap.setPointerCapture(e.pointerId); wrap.classList.add("grab"); }
     st.ry += dx * 0.35; st.rx = Math.max(-45, Math.min(45, st.rx - dy * 0.25)); st.vy = dx * 0.35;
   });
   const end = () => { st.drag = false; wrap.classList.remove("grab"); };
-  wrap.addEventListener("pointerup", end); wrap.addEventListener("pointercancel", end);
+  addEventListener("pointerup", end); addEventListener("pointercancel", end);
 
   gsap.ticker.add(() => {
     if (!st.drag) { st.vy *= 0.94; st.ry += st.vy + (reduced ? 0 : 0.12); }
@@ -52,7 +55,7 @@ export function initGlobe(lenis) {
     img.src = asset(`img/work/${w.n}.webp`); img.alt = w.title; cap.textContent = `${w.title}  (${idx + 1} de ${works.length})`;
   };
   globe.addEventListener("click", async (e) => {
-    const el = e.target.closest(".gtile"); if (!el || st.moved > 8) return;
+    const el = e.target.closest(".gtile"); if (!el || (e.detail && st.moved > 8)) return; // detail 0 = teclado
     opener = el; show(works.findIndex((w) => w.n === +el.dataset.n));
     const from = el.getBoundingClientRect();
     dlg.showModal(); lenis?.stop();

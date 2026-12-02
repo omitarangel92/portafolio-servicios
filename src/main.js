@@ -10,6 +10,7 @@ import { initJourney } from "./journey.js";
 import { initWork } from "./hwork.js";
 import { initGlobe } from "./globe.js";
 import { initContact } from "./contact.js";
+import { initTools } from "./tools.js";
 import { initLoader } from "./loader.js";
 import { asset, reduced } from "./util.js";
 
@@ -48,6 +49,7 @@ topCheck();
 const heroReady = initHero();
 initLoader(Promise.all([heroReady, document.fonts.ready]));
 initJourney();
+initTools();
 initWork();
 initGlobe(lenis);
 initContact();

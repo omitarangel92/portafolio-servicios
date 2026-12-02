@@ -18,7 +18,8 @@ export function initJourney() {
         <p class="tl-kind">${r.kind}</p>
         <h3 class="tl-date">${r.date}</h3>
         <h4>${r.title}</h4>
-        <p>${r.place}</p>
+        <p class="tl-place">${r.place}</p>
+        ${r.points ? `<ul class="tl-points">${r.points.map((p) => `<li>${p}</li>`).join("")}</ul>` : ""}
       </div>
     </li>`).join("");
   if (reduced) { list.querySelectorAll(".tl-dot").forEach((d) => d.classList.add("on")); document.querySelector(".tline-fill").style.transform = "scaleY(1)"; return; }

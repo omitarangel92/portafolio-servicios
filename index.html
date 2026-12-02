@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portafolio de Omar Angel Loaiza (Ratimo Design): desarrollo web Front-End, diseño UX/UI, diseño gráfico e integración de IA.">
+  <meta name="description" content="Portafolio de Omar Angel Loaiza (Ratimo Design): ingeniero de sistemas, desarrollador Front-End y diseñador gráfico UX/UI.">
   <meta name="author" content="Omar Angel Loaiza">
   <title>Omar Angel Loaiza | Ratimo Design</title>
   <link rel="icon" type="image/png" href="/img/favicon.png">
@@ -39,14 +39,14 @@
       <img class="hero-fallback" src="/img/omar.webp" alt="Omar Angel Loaiza, retrato ilustrado" width="504" height="512">
       <div class="hero-copy">
         <h1 class="hero-title"><span>Omar Angel</span><span>Loaiza</span></h1>
-        <p class="hero-role">Ingeniero de sistemas, diseñador UX/UI y desarrollador Front-End.</p>
-        <p class="hero-desc">Diseño y programo interfaces web fáciles de usar. Con Nebuexperiencias creo automatizaciones y chats con IA.</p>
+        <p class="hero-role">Ingeniero de sistemas, desarrollador Front-End y diseñador gráfico UX/UI.</p>
+        <p class="hero-desc">Más de 10 años de trayectoria creativa y 7 especializado en Front-End y UX/UI. Los proyectos para clientes se gestionan a través de NebuExperiencias, mi empresa.</p>
         <ul class="tags hero-tags">
           <li>Sitios web</li><li>Diseño UX/UI</li><li>Automatización con IA</li><li>Chats con IA</li>
         </ul>
         <div class="hero-actions">
           <a class="btn btn-solid" href="#proyectos">Ver proyectos</a>
-          <a class="btn btn-line" href="#contacto">Escribirme</a>
+          <a class="btn btn-line" href="#contacto">Cotizar un proyecto</a>
         </div>
       </div>
       <p class="hint"><i aria-hidden="true"></i>Baja y mira en qué me convierto</p>
@@ -62,7 +62,15 @@
         <div class="tline-rail" aria-hidden="true"><i class="tline-fill"></i></div>
         <ol class="tline-list" id="tline-list"></ol>
       </div>
-      <a class="btn btn-line journey-cv" href="cv.html">Ver hoja de vida</a>
+      <div class="journey-cv">
+        <a class="btn btn-solid" href="cv.html">Ver hoja de vida</a>
+        <a class="btn btn-line" href="Hoja-de-vida-Omar-Angel-Loaiza.pdf" download>Descargar CV en PDF</a>
+      </div>
+    </section>
+
+    <section class="stack" aria-labelledby="st-h">
+      <h2 class="mega-s" id="st-h">Mis herramientas</h2>
+      <div class="marquees" id="marquees"></div>
     </section>
 
     <section id="proyectos" class="hwork" aria-labelledby="work-h">
@@ -95,18 +103,28 @@
       <div class="wrap contact-grid">
         <div>
           <h2 class="mega">¿Qué vamos a construir?</h2>
-          <p class="lead">Cuéntame tu idea y te respondo con una propuesta clara, sin rodeos.</p>
+          <p class="lead">Los proyectos de web, software, portafolios y diseño se gestionan a través de <a href="https://nebuexperiencias.com/" target="_blank" rel="noopener"><strong>NebuExperiencias</strong></a>, mi empresa. Allí recibes la propuesta, firmamos el contrato y hacemos seguimiento.</p>
+          <ol class="how">
+            <li>Cuentas tu idea.</li>
+            <li>Recibes una propuesta de diseño sin compromiso.</li>
+            <li>Si te gusta, firmamos contrato y empezamos.</li>
+          </ol>
           <ul class="channels">
+            <li><a id="wa" target="_blank" rel="noopener"><b>WhatsApp de NebuExperiencias</b><span>Abrir chat</span></a></li>
             <li><button type="button" id="copy-mail"><b id="mail-text"></b><span id="mail-hint">Copiar correo</span></button></li>
-            <li><a id="tel"><b></b><span>Llamar</span></a></li>
-            <li><a id="wa" target="_blank" rel="noopener"><b>WhatsApp</b><span>Abrir chat</span></a></li>
+            <li><a id="tel"><b></b><span>Llamar a Nebu</span></a></li>
+            <li><a href="https://nebuexperiencias.com/" target="_blank" rel="noopener"><b>nebuexperiencias.com</b><span>Conocer la empresa ↗</span></a></li>
           </ul>
         </div>
         <form id="contact-form" class="form" autocomplete="off">
+          <p class="form-to">Tu solicitud llega a <strong>NebuExperiencias</strong></p>
           <label for="f-name">Tu nombre</label><input id="f-name" name="name" type="text">
           <fieldset><legend>¿Qué necesitas?</legend>
             <div class="chips">
               <label><input type="checkbox" name="svc" value="Desarrollo web"><span>Desarrollo web</span></label>
+              <label><input type="checkbox" name="svc" value="Software"><span>Software</span></label>
+              <label><input type="checkbox" name="svc" value="Portafolio"><span>Portafolio</span></label>
+              <label><input type="checkbox" name="svc" value="Automatización con IA"><span>Automatización con IA</span></label>
               <label><input type="checkbox" name="svc" value="UX/UI"><span>UX/UI</span></label>
               <label><input type="checkbox" name="svc" value="Diseño gráfico"><span>Diseño gráfico</span></label>
               <label><input type="checkbox" name="svc" value="Ilustración"><span>Ilustración</span></label>
@@ -114,12 +132,13 @@
             </div>
           </fieldset>
           <label for="f-msg">Cuéntame más</label><textarea id="f-msg" name="msg" rows="4" placeholder="Objetivo, plazos, referencias"></textarea>
-          <div class="send"><button class="btn btn-ink" name="via" value="wa">Enviar por WhatsApp</button><button class="btn btn-line" name="via" value="mail">Enviar por correo</button></div>
+          <div class="send"><button class="btn btn-ink" name="via" value="wa">Cotizar por WhatsApp</button><button class="btn btn-line" name="via" value="mail">Enviar por correo</button></div>
         </form>
       </div>
+      <p class="wrap jobs">¿Es una oferta laboral? Escríbeme directamente a mi <a id="job-wa" target="_blank" rel="noopener">WhatsApp personal</a> o a mi <a id="job-mail">correo personal</a>, o <a href="Hoja-de-vida-Omar-Angel-Loaiza.pdf" download>descarga mi CV</a>.</p>
       <footer class="wrap footer">
         <span class="logo-mark"></span>
-        <div><a href="https://github.com/omitarangel92" target="_blank" rel="noopener">GitHub</a><a href="https://www.instagram.com/omitarangel/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/omar-angel-loaiza-139517144/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/omitar.angelloaiza.1" target="_blank" rel="noopener">Facebook</a><a href="cv.html">Hoja de vida</a></div>
+        <div><a href="https://nebuexperiencias.com/" target="_blank" rel="noopener">NebuExperiencias</a><a href="https://github.com/omitarangel92" target="_blank" rel="noopener">GitHub</a><a href="https://www.instagram.com/omitarangel/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/omar-angel-loaiza-139517144/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/omitar.angelloaiza.1" target="_blank" rel="noopener">Facebook</a><a href="cv.html">Hoja de vida</a></div>
         <p>© 2026 Ratimo Design, Manizales, Colombia</p>
       </footer>
     </section>

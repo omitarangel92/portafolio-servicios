@@ -6,13 +6,19 @@
 // Sirve un PNG/WebP sin fondo (ideal) o una foto normal con fondo.
 export const PHOTO = "img/omar.webp";
 
-// Hoja de vida: copia el PDF en public/ con este nombre y el botón aparece solo.
-export const CV_FILE = "Hoja-de-vida-2026.pdf";
-
 export const CONTACT = {
   phone: "573106598981",
   phoneLabel: "+57 310 659 8981",
   email: "omitarangel1992@gmail.com",
+};
+
+// Empresa: aquí llegan los clientes que quieren contratar un proyecto.
+// CONTACT (arriba) es el contacto personal, solo para ofertas laborales y la hoja de vida.
+export const NEBU = {
+  phone: "573112402215",
+  phoneLabel: "+57 311 240 2215",
+  email: "contacto@nebuexperiencias.com",
+  url: "https://nebuexperiencias.com/",
 };
 
 // Escenas a pantalla completa (en este orden)
@@ -124,24 +130,57 @@ export const services = [
   { name: "Flujo de trabajo con IA", text: "Generación de recursos gráficos, textos y apoyo en lógica y código en tiempo real.", image: "img/work/8.webp", tools: ["chatgpt", "gemini", "firefly"] },
 ];
 
-export const toolNames = {
-  photoshop: "Photoshop", illustrator: "Illustrator", coreldraw: "CorelDRAW", premier: "Premiere Pro",
-  capcut: "CapCut", xd: "Adobe XD", figma: "Figma", html: "HTML5", css: "CSS3", javascript: "JavaScript",
-  bootstrap: "Bootstrap", chatgpt: "ChatGPT", gemini: "Gemini", firefly: "Firefly",
-};
-
 export const career = {
   work: [
     { from: 2025.2, title: "Nebuexperiencias: automatización con IA y chats con IA", place: "Proyecto propio", date: "Proyecto propio" },
-    { from: 2024.67, to: 2026.92, title: "Desarrollador web y diseñador gráfico UX/UI", place: "AstraZeneca, Bogotá", date: "Sep 2024 a hoy" },
-    { from: 2022.67, to: 2024.08, title: "Desarrollador y administrador web", place: "Zoni Language Academy, Manizales", date: "Sep 2022 a Ene 2024" },
-    { from: 2022.08, to: 2022.67, title: "Ingeniero de soporte, diseñador web y gráfico", place: "Recarga VoIP S.A.S, Manizales", date: "Feb a Ago 2022" },
-    { from: 2019, to: 2022, title: "Técnico en sistemas, diseñador y desarrollador web", place: "Becall Outsourcing S.A.S, Manizales", date: "2019 a 2021" },
+    {
+      from: 2024.67, title: "Desarrollador web y diseñador gráfico", place: "AstraZeneca, Bogotá", date: "Sep 2024 a hoy",
+      points: [
+        "Desarrollo Front-End: componentes y sitios web dinámicos con HTML5, CSS3 y JavaScript, con altos estándares de rendimiento.",
+        "Gestión de plataforma AEM: codificación y soporte técnico de productos digitales en Adobe Experience Manager.",
+        "Alcance regional: landing pages estratégicas para AZMED y AZACADEMY de Centroamérica y programas de pacientes en LATAM.",
+        "Diseño UI/UX: prototipos de alta fidelidad en Figma, XD e Illustrator.",
+      ],
+    },
+    {
+      from: 2022.67, title: "Desarrollador y administrador web", place: "Zoni Language Centers", date: "Sep 2022 a Ene 2024",
+      points: [
+        "Desarrollo web global: diseño y maquetación de la infraestructura web internacional, con presencia en EE. UU., México y Taiwán.",
+        "Marketing digital: piezas gráficas y banners publicitarios para campañas en redes sociales.",
+        "Administración CMS: gestión de contenidos y mantenimiento de los sitios web.",
+      ],
+    },
+    { from: 2022.08, title: "Ingeniero de soporte, diseñador web y gráfico", place: "Recarga VoIP S.A.S, Manizales", date: "Feb a Ago 2022" },
+    {
+      from: 2019.33, title: "Desarrollador web y diseñador gráfico", place: "BeCall Outsourcing S.A.S", date: "May 2019 a Dic 2021",
+      points: [
+        "Optimización web y SEO: landing pages con Bootstrap, estrategias SEO y aceleración móvil.",
+        "Infraestructura IT: soporte técnico de hardware y software en centros de llamadas.",
+        "Imagen corporativa: material publicitario y campañas en Google Ads y Google Tag Manager.",
+      ],
+    },
   ],
   study: [
-    { from: 2022, to: 2025, title: "Inglés, nivel B1", place: "American School Way, Bogotá", date: "2022 a 2024" },
-    { from: 2013, to: 2020, title: "Ingeniería de Sistemas", place: "Corporación Universitaria Remington, Manizales", date: "2013 a 2019" },
-    { from: 2010, to: 2013, title: "Técnico en Diseño Gráfico Digital", place: "Unitécnica, Manizales", date: "2010 a 2012" },
-    { from: 2004, to: 2010, title: "Bachiller académico en Diseño Gráfico", place: "Liceo Isabel La Católica, Manizales", date: "2004 a 2009" },
+    { from: 2022, title: "Inglés, nivel B1", place: "American School Way", date: "2022 a 2024" },
+    { from: 2013, title: "Ingeniería de Sistemas", place: "Corporación Universitaria Remington, Manizales", date: "2013 a 2019" },
+    { from: 2010, title: "Técnico en Diseño Gráfico Digital", place: "Unitécnica, Manizales", date: "2010 a 2012" },
+    { from: 2004, title: "Bachiller académico en Diseño Gráfico", place: "Liceo Isabel La Católica, Manizales", date: "2004 a 2009" },
   ],
 };
+
+// Habilidades, tal como aparecen en la hoja de vida
+export const cvSkills = ["HTML5", "CSS3", "JavaScript", "Bootstrap", "SEO web", "WordPress", "Photoshop", "Illustrator", "Premiere Pro", "CorelDRAW", "Figma", "Adobe XD", "UX/UI", "IA", "Automatizaciones"];
+
+// Slider de herramientas, dos filas: [nombre, archivo en public/img/tools/]
+export const toolRows = [
+  [
+    ["Photoshop", "photoshop.webp"], ["Illustrator", "illustrator.webp"], ["CorelDRAW", "coreldraw.webp"], ["Premiere Pro", "premier.webp"],
+    ["Adobe XD", "xd.webp"], ["Adobe Firefly", "firefly.webp"], ["Figma", "figma.webp"], ["CapCut", "capcut.svg"],
+    ["Gemini", "gemini.svg"], ["ChatGPT", "chatgpt.svg"], ["Claude Code", "claudecode.svg"], ["Grok", "grok.svg"], ["n8n", "n8n.svg"],
+  ],
+  [
+    ["HTML5", "html.webp"], ["CSS3", "css.webp"], ["Tailwind CSS", "tailwindcss.svg"], ["Bootstrap", "bootstrap.svg"],
+    ["JavaScript", "javascript.webp"], ["React", "react.svg"], ["Electron", "electron.svg"], ["WordPress", "wordpress.svg"],
+    ["GitHub", "github.svg"], ["Firebase", "firebase.svg"], ["Vercel", "vercel.svg"],
+  ],
+];
