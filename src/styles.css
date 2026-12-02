@@ -8,7 +8,8 @@
 :root, :root[data-theme="dark"] { --bg: #031a18; --bg-2: #062b28; --text: #ecf6e4; --soft: #a9c4bb; --line: rgba(236,246,228,.18); --hi: var(--lima); --on-hi: var(--tinta); color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: var(--bg); color: var(--text); font: 400 1.05rem/1.55 var(--body); overflow-x: clip; }
+html { overflow-x: clip; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--text); font: 400 1.05rem/1.55 var(--body); overflow-x: clip; min-width: 0; }
 img, canvas { display: block; max-width: 100%; }
 a { color: inherit; }
 button, input, textarea { font: inherit; color: inherit; }
@@ -317,10 +318,10 @@ main { position: relative; z-index: 1; }
 }
 
 /* Pantalla de carga */
-.is-loading body { overflow: hidden; }
-.loader { position: fixed; inset: 0; z-index: 500; display: grid; place-items: center; background: var(--bg); color: var(--text); }
-.loader-in { width: min(420px, 82vw); display: grid; gap: 18px; }
-.loader-in .logo-mark { width: 190px; color: var(--lima); }
+.is-loading, .is-loading body { overflow: hidden; }
+.loader { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100dvh; overflow: hidden; z-index: 500; display: grid; place-items: center; background: var(--bg); color: var(--text); }
+.loader-in { width: min(420px, calc(100% - 48px)); min-width: 0; display: grid; gap: 18px; }
+.loader-in .logo-mark { width: min(190px, 60%); color: var(--lima); }
 .loader-in p { color: var(--soft); max-width: 30ch; }
 .loader-bar { height: 2px; background: var(--line); overflow: hidden; }
 .loader-bar i { display: block; height: 100%; background: var(--lima); transform: scaleX(0); transform-origin: left; }
@@ -360,7 +361,7 @@ main { position: relative; z-index: 1; }
 .hero-desc { max-width: 44ch; }
 
 /* Trayectoria (línea de tiempo central) */
-.journey { position: relative; z-index: 2; padding: clamp(90px, 14vh, 170px) var(--pad) clamp(70px, 10vh, 120px); }
+.journey { position: relative; z-index: 2; overflow-x: clip; padding: clamp(90px, 14vh, 170px) var(--pad) clamp(70px, 10vh, 120px); }
 .journey-head { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
 .journey-range { font: 750 clamp(1.4rem, 3vw, 2.6rem) var(--display); color: var(--lima); letter-spacing: -.02em; }
 .journey-key { max-width: 1180px; margin: 22px auto 0; display: flex; gap: 22px; font: 500 .85rem var(--mono); color: var(--soft); }
@@ -393,7 +394,7 @@ main { position: relative; z-index: 1; }
 .hwork { position: relative; z-index: 2; }
 .hwork-pin { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: clamp(18px, 3.5vh, 36px); padding-block: 96px 40px; overflow: hidden; }
 .hwork-head { padding-inline: var(--pad); display: flex; justify-content: space-between; align-items: end; gap: 20px; }
-.hwork-count { font: 500 .95rem var(--mono); color: var(--soft); }
+.hwork-count { font: 500 .95rem var(--mono); color: var(--soft); white-space: nowrap; flex: none; }
 .hwork-count b { color: var(--lima); font-weight: 600; }
 .htrack { display: flex; gap: clamp(16px, 2.4vw, 32px); padding-inline: var(--pad); width: max-content; will-change: transform; }
 .hcard { flex: 0 0 min(72vw, 960px); height: min(64svh, 600px); display: grid; grid-template-columns: .9fr 1.1fr; border-radius: 30px; overflow: hidden; background: #052421; border: 1px solid rgba(236,246,228,.15); box-shadow: 0 40px 80px -34px rgba(0,0,0,.65); }

@@ -29,7 +29,7 @@ export function initJourney() {
 
   list.querySelectorAll(".tl-item").forEach((li) => {
     const card = li.querySelector(".tl-card"), s = +li.style.getPropertyValue("--s");
-    const side = li.classList.contains("side-l") ? -1 : 1;
+    const side = matchMedia("(max-width: 859px), (max-aspect-ratio: 9/10)").matches ? 0.5 : li.classList.contains("side-l") ? -1 : 1;
     ScrollTrigger.create({ trigger: li, start: "top 62%", onEnter: () => li.classList.add("on"), onLeaveBack: () => li.classList.remove("on") });
     gsap.fromTo(card, { opacity: 0, x: side * 50 }, { opacity: 1, x: 0, duration: 0.9, ease: "expo.out", scrollTrigger: { trigger: li, start: "top 82%", toggleActions: "play none none reverse" } });
     // parallax: cada tarjeta se mueve a distinta velocidad
