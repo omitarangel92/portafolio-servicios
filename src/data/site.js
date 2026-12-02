@@ -132,7 +132,7 @@ export const services = [
 
 export const career = {
   work: [
-    { from: 2025.2, title: "Nebuexperiencias: automatización con IA y chats con IA", place: "Proyecto propio", date: "Proyecto propio" },
+    { from: 2026, title: "Nebuexperiencias.com: automatización con IA y chats con IA", place: "Proyecto propio", date: "2026" },
     {
       from: 2024.67, title: "Desarrollador web y diseñador gráfico", place: "AstraZeneca, Bogotá", date: "Sep 2024 a hoy",
       points: [
@@ -150,7 +150,7 @@ export const career = {
         "Administración CMS: gestión de contenidos y mantenimiento de los sitios web.",
       ],
     },
-    { from: 2022.08, title: "Ingeniero de soporte, diseñador web y gráfico", place: "Recarga VoIP S.A.S, Manizales", date: "Feb a Ago 2022" },
+    { from: 2022.08, title: "Ingeniero de soporte, diseñador web y gráfico", place: "Recarga VoIP S.A.S, Manizales", date: "Feb 2022 a Ago 2022" },
     {
       from: 2019.33, title: "Desarrollador web y diseñador gráfico", place: "BeCall Outsourcing S.A.S", date: "May 2019 a Dic 2021",
       points: [
@@ -161,7 +161,7 @@ export const career = {
     },
   ],
   study: [
-    { from: 2022, title: "Inglés, nivel B1", place: "American School Way", date: "2022 a 2024" },
+    { from: 2023, title: "Inglés, nivel B1", place: "American School Way", date: "Ene 2023 a May 2025" },
     { from: 2013, title: "Ingeniería de Sistemas", place: "Corporación Universitaria Remington, Manizales", date: "2013 a 2019" },
     { from: 2010, title: "Técnico en Diseño Gráfico Digital", place: "Unitécnica, Manizales", date: "2010 a 2012" },
     { from: 2004, title: "Bachiller académico en Diseño Gráfico", place: "Liceo Isabel La Católica, Manizales", date: "2004 a 2009" },
@@ -181,6 +181,6 @@ export const toolRows = [
   [
     ["HTML5", "html.webp"], ["CSS3", "css.webp"], ["Tailwind CSS", "tailwindcss.svg"], ["Bootstrap", "bootstrap.svg"],
     ["JavaScript", "javascript.webp"], ["React", "react.svg"], ["Electron", "electron.svg"], ["WordPress", "wordpress.svg"],
-    ["GitHub", "github.svg"], ["Firebase", "firebase.svg"], ["Vercel", "vercel.svg"],
+    ["GitHub", "github.svg"], ["Firebase", "firebase.svg"], ["Vercel", "vercel.svg"], ["Cloudflare", "cloudflare.svg"],
   ],
 ];
