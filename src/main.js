@@ -1,30 +1,56 @@
-import { initThreeBackground } from "./three-background.js";
-import { initAnimations } from "./animations.js";
-import { initProjects } from "./projects-carousel.js";
+import "@fontsource-variable/bricolage-grotesque/opsz.css";
+import "@fontsource-variable/figtree";
+import "@fontsource-variable/jetbrains-mono";
+import "./styles.css";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
+import { initHero } from "./hero.js";
+import { initJourney } from "./journey.js";
+import { initWork } from "./hwork.js";
+import { initGlobe } from "./globe.js";
 import { initContact } from "./contact.js";
-import { initTheme } from "./theme.js";
-import { initTools, initDesigns } from "./sections.js";
-import { initInteractiveAvatar } from "./ai-avatar.js";
-import { initHeroPlayground } from "./hero-playground.js";
+import { initLoader } from "./loader.js";
+import { asset, reduced } from "./util.js";
 
-document.addEventListener("DOMContentLoaded", () => {
-  initTheme();
-  initThreeBackground();
-  initProjects();
-  initContact();
-  initTools();
-  initDesigns();
-  initAnimations();
-  initInteractiveAvatar();
-  initHeroPlayground();
-  setupModal();
+gsap.registerPlugin(ScrollTrigger);
+document.documentElement.style.setProperty("--logo", `url("${new URL(asset("img/logo.webp"), document.baseURI).href}")`);
+
+let lenis = null;
+if (!reduced) {
+  lenis = new Lenis({ lerp: 0.1 });
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+}
+const scrollToY = (y) => (lenis ? lenis.scrollTo(y, { duration: 1.2 }) : window.scrollTo(0, y));
+
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || a.getAttribute("href") === "#") return;
+  const el = document.querySelector(a.getAttribute("href"));
+  if (!el) return;
+  e.preventDefault();
+  scrollToY(el.getBoundingClientRect().top + scrollY);
 });
 
-function setupModal() {
-  const modal = document.getElementById("image-modal"), img = document.getElementById("modal-img");
-  const close = () => (modal.style.display = "none");
-  document.querySelectorAll("[data-full]").forEach((t) =>
-    t.addEventListener("click", () => { img.src = t.dataset.full; modal.style.display = "flex"; }));
-  modal.addEventListener("click", (e) => { if (e.target === modal || e.target.classList.contains("modal-close")) close(); });
-  document.addEventListener("keydown", (e) => e.key === "Escape" && close());
-}
+// Botón para volver al inicio: aparece al bajar
+const top = document.getElementById("to-top");
+top.addEventListener("click", () => scrollToY(0));
+let topOn = false;
+const topCheck = () => {
+  const on = scrollY > innerHeight * 1.2;
+  if (on !== topOn) { topOn = on; top.hidden = false; requestAnimationFrame(() => top.classList.toggle("on", on)); }
+};
+addEventListener("scroll", topCheck, { passive: true });
+topCheck();
+
+const heroReady = initHero();
+initLoader(Promise.all([heroReady, document.fonts.ready]));
+initJourney();
+initWork();
+initGlobe(lenis);
+initContact();
+
+document.fonts.ready.then(() => ScrollTrigger.refresh());
+addEventListener("load", () => ScrollTrigger.refresh());

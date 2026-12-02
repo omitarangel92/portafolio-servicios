@@ -1,35 +1,37 @@
-const PHONE = "573106598981", EMAIL = "omitarangel1992@gmail.com";
+import { CONTACT, CV_FILE } from "./data/site.js";
+import { asset } from "./util.js";
 
 export function initContact() {
-  const form = document.getElementById("contact-form");
-  if (!form) return;
-  const chips = form.querySelectorAll(".chip");
-  chips.forEach((c) => c.addEventListener("click", () => c.classList.toggle("on")));
+  const { phone, phoneLabel, email } = CONTACT;
+  document.getElementById("mail-text").textContent = email;
+  const tel = document.getElementById("tel"); tel.href = `tel:+${phone}`; tel.querySelector("b").textContent = phoneLabel;
+  document.getElementById("wa").href = `https://wa.me/${phone}?text=${encodeURIComponent("¡Hola Omar! Vi tu portafolio y quiero saber más de tus servicios.")}`;
 
+  const hint = document.getElementById("mail-hint");
+  document.getElementById("copy-mail").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(email); hint.textContent = "Correo copiado"; }
+    catch { hint.textContent = "Selecciona y copia el correo"; }
+    setTimeout(() => (hint.textContent = "Copiar correo"), 2200);
+  });
+
+  const form = document.getElementById("contact-form");
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const name = form.name.value.trim() || "un visitante";
-    const services = [...form.querySelectorAll(".chip.on")].map((c) => c.textContent).join(", ") || "tus servicios";
-    const msg = form.msg.value.trim();
-    const text = `¡Hola Omar! Soy ${name}. Me interesa: ${services}.${msg ? "\n\n" + msg : ""}`;
-    const via = form.querySelector('input[name="via"]:checked').value;
-    if (via === "wa") window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-    else location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Proyecto: " + services)}&body=${encodeURIComponent(text)}`;
+    const name = form.elements.name.value.trim() || "un visitante";
+    const svc = [...form.querySelectorAll('input[name="svc"]:checked')].map((c) => c.value).join(", ") || "tus servicios";
+    const msg = form.elements.msg.value.trim();
+    const text = `¡Hola Omar! Soy ${name}. Me interesa: ${svc}.${msg ? "\n\n" + msg : ""}`;
+    if (e.submitter?.value === "mail") location.href = `mailto:${email}?subject=${encodeURIComponent("Proyecto: " + svc)}&body=${encodeURIComponent(text)}`;
+    else {
+      const a = Object.assign(document.createElement("a"), { href: `https://wa.me/${phone}?text=${encodeURIComponent(text)}`, target: "_blank", rel: "noopener" });
+      document.body.append(a); a.click(); a.remove();
+    }
   });
 
-  const copy = document.getElementById("copy-mail");
-  copy?.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(EMAIL); } catch {}
-    const s = copy.querySelector("span"), old = s.textContent;
-    s.textContent = "¡Copiado!"; setTimeout(() => (s.textContent = old), 1600);
-  });
-
-  // Efecto magnético en los canales de contacto
-  document.querySelectorAll(".magnetic").forEach((el) => {
-    el.addEventListener("mousemove", (e) => {
-      const r = el.getBoundingClientRect();
-      el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.12}px, ${(e.clientY - r.top - r.height / 2) * 0.2}px)`;
-    });
-    el.addEventListener("mouseleave", () => (el.style.transform = ""));
-  });
+  // El botón de la hoja de vida solo aparece si el PDF está publicado
+  fetch(asset(CV_FILE), { method: "HEAD" }).then((r) => {
+    if (!r.ok || !(r.headers.get("content-type") || "").includes("pdf")) return;
+    const cv = document.getElementById("cv");
+    cv.href = asset(CV_FILE); cv.download = "CV-OmarAngelLoaiza.pdf"; cv.hidden = false;
+  }).catch(() => {});
 }
